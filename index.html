@@ -1,48 +1,172 @@
 <!DOCTYPE html>
-<html>
-    <head><title>Travelling</title></head>
-    <body>
-        <link rel = "stylesheet" href="style.css">
-        <h1 style="text-align: center" ><big>Travelling</big></h1>
-        <div id="Base">
-                <div id="First">
-                    <img src="Travellingpic.jpg" height="200" width = "1000">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Quantum Computing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-atom quantum-icon"></i>
+                    <h1>IBM Quantum Dashboard</h1>
                 </div>
-                <div id="Two">
-                    <h1>Travelling Ideas</h1>
-                    <a>customermail@gmail.com    <a style="color:blue">   switch accounts</a></a>
-                    <br>
-                    <br>
-                    <a>Not shared</a>
-                    <p style="color:red">* Indicates required question</p>
-                </div>
-                <div id="Three">
-                    <h3>Name <a style="color:red">*</a></h3>
-                    <a><input type="text" placeholder="your name"><a>
-                        <h3>Phone Number <a style="color:red">*</a></h3>
-                        <a><input type="number" placeholder="your phone number"><a>  
-                </div>
-                <div id="Four">
-                    <h3>Any travelling plans ?? <a style="color:red">*</a><h3>
-                        <a>If yes <p><input type="text" placeholder="drop your thoughts here"></p></a>
-                        <a>No</a>
-                        <p style="color:black">We wolud like to suggest you some travelling ideas based on your choice</p>
-                </div>
-                <div id="Five">
-                    <a style="font-size: 20px">If you would like to travel in our country then contact the below number:</a>
-                    <p style="color:grey">for ex:Karnataka,Kerala,Goa...etc.,</p>
-                    <a><input type="number" placeholder="service number 1"><a></a>
-                    <br>
-                    <br>
-                    <a style="font-size: 20px">If you would like to travel in foreign countries then contact the below number:</a>
-                    <p style="color:grey">for ex:Switzerland,UK,USA...etc.,</p>
-                    <a></a><input type="number" placeholder="service number 2"><a></a>
-                </div>
-                <div id="Six">
-                    <h2>Feedback</h2>
-                    <p><textarea name="feedback" id = "101" placeholder="please give your valuable feedback here"></textarea></p>
-                    <h3 id="One" style="text-align:right">Contact Us: 8321546517</h3>
+                <div class="status-indicators">
+                    <div class="connection-status" id="connectionStatus">
+                        <i class="fas fa-circle"></i>
+                        <span>Connecting...</span>
+                    </div>
+                    <div class="last-updated" id="lastUpdated">
+                        Last updated: Never
+                    </div>
                 </div>
             </div>
-    </body>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <!-- Overview Cards -->
+            <section class="overview-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Backends</h3>
+                            <div class="stat-value" id="activeBackends">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Running Jobs</h3>
+                            <div class="stat-value" id="runningJobs">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Queued Jobs</h3>
+                            <div class="stat-value" id="queuedJobs">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Completed Today</h3>
+                            <div class="stat-value" id="completedJobs">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Jobs Section -->
+            <section class="jobs-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-stream"></i> Live Quantum Jobs</h2>
+                    <div class="controls">
+                        <button class="refresh-btn" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <div class="auto-refresh">
+                            <label>
+                                <input type="checkbox" id="autoRefresh" checked>
+                                Auto-refresh (30s)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jobs-table-container">
+                    <table class="jobs-table">
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Backend</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Qubits</th>
+                                <th>Duration</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody">
+                            <tr class="loading-row">
+                                <td colspan="7">
+                                    <div class="loading-spinner">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Loading quantum jobs...
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Backend Status Section -->
+            <section class="backends-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-server"></i> Quantum Backends Status</h2>
+                </div>
+                
+                <div class="backends-grid" id="backendsGrid">
+                    <div class="loading-card">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading backend information...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Queue Visualization -->
+            <section class="visualization-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Queue Analytics</h2>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Jobs by Status</h3>
+                        <canvas id="statusChart" width="400" height="200"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Backend Utilization</h3>
+                        <canvas id="utilizationChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Error Modal -->
+        <div class="modal" id="errorModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <h3><i class="fas fa-exclamation-triangle"></i> Error</h3>
+                <p id="errorMessage">An error occurred while fetching data.</p>
+                <button class="retry-btn" id="retryBtn">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
 </html>
